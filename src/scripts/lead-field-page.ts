@@ -1,4 +1,4 @@
-// "Lead Field" draft: scorer UI. Works on every device and without the canvas.
+// Systems Playground scorer UI. Works on every device and without the decorative canvas.
 // Privacy: no <form>, no network, no storage; the message never leaves this page.
 import { nextRep, scoreLead, type LeadLabel } from '../lib/lead-score';
 import type { LeadField } from './lead-field-canvas';
