@@ -40,8 +40,8 @@ test('keyboard: type, toggle and route with Enter; the decision is announced', a
 
 test('privacy: entered text is not sent, stored or added to the URL', async ({ page }) => {
   await page.goto(URL);
-  await page.waitForLoadState('load');
-  await page.waitForTimeout(1500);
+  await expect(page.getByLabel('Enquiry message (Arabic or English)')).toBeVisible();
+  await expect(page.locator('[data-lf-stage]')).toHaveClass(/is-live/);
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
   await page.getByLabel('Enquiry message (Arabic or English)').fill('I need a viewing next week.');
