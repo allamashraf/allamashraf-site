@@ -18,7 +18,9 @@ for (const file of walk(directory).filter((file) => file.endsWith('.json'))) {
     reports.set(`${report.requestedUrl}|${report.fetchTime}`, report);
   }
 }
-const required = new Map(['/', '/playground/', '/work/', '/work/lead-routing-prototype/', '/about/'].map((path) => [path, 0]));
+const required = new Map(
+  ['/', '/playground/', '/work/', '/work/lead-routing-prototype/', '/about/'].map((path) => [path, 0]),
+);
 let failed = false;
 for (const report of reports.values()) {
   const path = new URL(report.requestedUrl).pathname;
