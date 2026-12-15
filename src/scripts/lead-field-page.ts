@@ -21,9 +21,10 @@ function init(root: HTMLElement) {
   const canvas = $<HTMLCanvasElement>('[data-lf-canvas]');
   if (!input || !budget || !phone || !route || !scoreEl || !labelEl || !bar || !result || !live || !stage) return;
 
-  // Progressive enhancement: show the interactive scorer, hide the no-JS worked example.
-  root.querySelectorAll<HTMLElement>('[data-lf-js]').forEach((el) => (el.hidden = false));
-  root.querySelectorAll<HTMLElement>('[data-lf-nojs]').forEach((el) => (el.hidden = true));
+  // Progressive enhancement: enable the server-rendered controls without changing layout.
+  root.querySelectorAll<HTMLInputElement | HTMLButtonElement>('[data-lf-js] input, [data-lf-js] button').forEach((control) => {
+    control.disabled = false;
+  });
 
   const copy = JSON.parse(root.dataset['lfCopy'] ?? '{}') as {
     applied: string;
