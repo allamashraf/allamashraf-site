@@ -1,5 +1,6 @@
 export const ROUTES = [
   '/',
+  '/playground/',
   '/work/',
   '/work/hotel-lead-capture/',
   '/work/lead-routing-prototype/',
