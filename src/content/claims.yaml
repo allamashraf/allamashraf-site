@@ -420,6 +420,26 @@ lab-gesture:
   evidenceRef: "Asset checklist item 10"
 
 # ---- Systems Playground (browser-only demonstration) --------------------
+lf-overview:
+  text: "The simulator scores a fictional enquiry with explicit rules, shows the rules that fired, and gives an illustrative priority and representative assignment."
+  status: VERIFIED
+  evidenceRef: "src/lib/lead-score.ts, LeadFieldPlayground.astro and tests/e2e/systems-playground.spec.ts"
+  copy: PROPOSED
+lf-scoring:
+  text: "The simulator uses explicit keyword and checkbox rules; it is not an AI model."
+  status: VERIFIED
+  evidenceRef: "src/lib/lead-score.ts and tests/e2e/systems-playground.spec.ts"
+  copy: PROPOSED
+lf-explainable:
+  text: "Each result lists the scoring rules that fired and their point values."
+  status: VERIFIED
+  evidenceRef: "LeadFieldPlayground.astro, src/scripts/lead-field-page.ts and tests/e2e/systems-playground.spec.ts"
+  copy: PROPOSED
+lf-demo-scope:
+  text: "The examples are fictional; the simulator has no live CRM or messaging connection."
+  status: VERIFIED
+  evidenceRef: "src/scripts/lead-field-page.ts and tests/e2e/systems-playground.spec.ts"
+  copy: PROPOSED
 lf-privacy:
   text: "This simulator runs in the visitor's browser; enquiry text is not sent or stored."
   status: VERIFIED
@@ -431,7 +451,7 @@ lf-phone-flag:
   evidenceRef: "LeadFieldPlayground.astro and src/scripts/lead-field-page.ts; no phone-number input or validation logic"
   copy: PROPOSED
 lf-routing:
-  text: "The simulator rotates assignments across three fictional representatives and does not create CRM records, tasks or notifications."
+  text: "The simulator rotates assignments across three fictional representatives using a local round-robin sequence."
   status: VERIFIED
   evidenceRef: "src/lib/lead-score.ts, src/scripts/lead-field-page.ts and tests/e2e/systems-playground.spec.ts"
   copy: PROPOSED
