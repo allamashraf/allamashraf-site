@@ -22,9 +22,11 @@ function init(root: HTMLElement) {
   if (!input || !budget || !phone || !route || !scoreEl || !labelEl || !bar || !result || !live || !stage) return;
 
   // Progressive enhancement: enable the server-rendered controls without changing layout.
-  root.querySelectorAll<HTMLInputElement | HTMLButtonElement>('[data-lf-js] input, [data-lf-js] button').forEach((control) => {
-    control.disabled = false;
-  });
+  root
+    .querySelectorAll<HTMLInputElement | HTMLButtonElement>('[data-lf-js] input, [data-lf-js] button')
+    .forEach((control) => {
+      control.disabled = false;
+    });
 
   const copy = JSON.parse(root.dataset['lfCopy'] ?? '{}') as {
     applied: string;
