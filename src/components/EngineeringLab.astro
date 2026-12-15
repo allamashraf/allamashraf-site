@@ -1,128 +1,57 @@
 ---
-import { nextRep, scoreLead } from '../lib/lead-score';
-
-const fixtures = [
-  {
-    title: 'High-intent enquiry',
-    message: 'What is the price? I need a site visit this month.',
-    source: 'Paid search',
-    budget: true,
-    phone: true,
-  },
-  {
-    title: 'Early-stage buyer',
-    message: 'Can I book a viewing?',
-    source: 'Organic search',
-    budget: false,
-    phone: false,
-  },
-  {
-    title: 'Low-information enquiry',
-    message: 'Hi',
-    source: 'Direct',
-    budget: false,
-    phone: false,
-  },
-];
-const scenarios = fixtures.map((fixture, index) => ({
-  ...fixture,
-  result: scoreLead(fixture.message, fixture.budget, fixture.phone),
-  rep: nextRep(index),
-}));
+import { systemsPlayground as c } from '../content/systems-playground';
 ---
 
 <section class="section lab" id="labs" aria-labelledby="lab-title">
   <div class="container">
-    <p class="coord mono">Lab / Interactive evidence</p>
-    <div class="lab__head">
-      <h2 class="h2" id="lab-title">
-        From enquiry to action.
-      </h2>
-      <p class="lede">
-        Explore a fictional lead journey, from capture and qualification to assignment and follow-up. Open a scenario to
-        inspect the decision trail.
-      </p>
-    </div>
-    <p class="lab__notice mono">Simulation only · fictional data · no live CRM or notifications</p>
-    <div class="lab__scenarios">
-      {scenarios.map((scenario, index) => (
-        <details class="lab__scenario" open={index === 0}>
-          <summary>
-            <span>{scenario.title}</span>
-            <span class="lab__score mono">
-              {scenario.result.score}/100 · {scenario.result.label}
-            </span>
-          </summary>
-          <div class="lab__body">
-            <blockquote>{scenario.message}</blockquote>
-            <ol class="lab__events">
-              <li>
-                <strong>01 / Capture</strong>
-                <p>
-                  Source: {scenario.source}. Budget provided: {scenario.budget ? 'yes' : 'no'}. Phone validity flag:{' '}
-                  {scenario.phone ? 'yes' : 'no'}.
-                </p>
-              </li>
-              <li>
-                <strong>02 / Qualify</strong>
-                <p>Score clamped to 0–100. Rules triggered:</p>
-                <ul>
-                  {scenario.result.fired.map((rule) => (
-                    <li>
-                      {rule.label}: {rule.points > 0 ? '+' : ''}
-                      {rule.points}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-              <li>
-                <strong>03 / Route</strong>
-                <p>
-                  {scenario.result.label} queue → {scenario.rep}. Fictional round-robin assignment, not a live rep.
-                </p>
-              </li>
-              <li>
-                <strong>04 / Respond</strong>
-                <p>
-                  Proposed follow-up in {scenario.result.followUpDays} day
-                  {scenario.result.followUpDays === 1 ? '' : 's'}. No task or message is sent.
-                </p>
-              </li>
-            </ol>
-          </div>
-        </details>
-      ))}
-    </div>
-    <p class="lab__limit muted">
-      This simulation uses the prototype's keyword rules. It does not validate a real phone, resolve duplicates, or test
-      concurrent assignments. The scores are demonstration outputs, not measured business results.
-    </p>
-    <div class="lab__actions">
-      <a class="btn" href="/work/lead-routing-prototype/">
-        Inspect the prototype <span aria-hidden="true">↗</span>
-      </a>
-      <a class="btn btn--primary" href="#contact">
-        Discuss your lead workflow <span aria-hidden="true">→</span>
-      </a>
+    <p class="coord mono">{c.teaser.eyebrow}</p>
+    <div class="lab__grid">
+      <div class="lab__copy">
+        <h2 id="lab-title" class="h2">{c.teaser.title}</h2>
+        <p class="lede">{c.teaser.body}</p>
+        <p class="lab__note mono">{c.teaser.note}</p>
+        <div class="lab__actions">
+          <a class="btn btn--primary" href="/playground/">
+            {c.teaser.primary}<span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn" href="/work/lead-routing-prototype/">
+            {c.teaser.secondary}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lab__preview" aria-hidden="true">
+        <div class="lab__flow">
+          <div class="lab__node"><span class="mono">01</span><strong>Capture</strong></div>
+          <div class="lab__node"><span class="mono">02</span><strong>Qualify</strong></div>
+          <div class="lab__node"><span class="mono">03</span><strong>Route</strong></div>
+          <div class="lab__node"><span class="mono">04</span><strong>Respond</strong></div>
+        </div>
+        <div class="lab__lanes">
+          <span class="lab__lane lab__lane--hot mono">Hot</span>
+          <span class="lab__lane lab__lane--warm mono">Warm</span>
+          <span class="lab__lane lab__lane--cold mono">Cold</span>
+        </div>
+      </div>
     </div>
 
-    <aside class="lab__experiments" aria-labelledby="experiments-title">
-      <h3 class="h3" id="experiments-title">
-        Experiments beyond GTM
-      </h3>
-      <p class="muted">Exploratory projects, separate from delivered client work.</p>
+    <aside class="lab__experiments" aria-labelledby="lab-experiments-title">
+      <div>
+        <h3 id="lab-experiments-title" class="h3">{c.experiments.title}</h3>
+        <p class="muted">{c.experiments.intro}</p>
+      </div>
       <div class="lab__projects">
         <article>
-          <p class="mono muted">Experiment / AI workflows</p>
-          <h4>ALLAM OS</h4>
-          <p>Exploring structured AI-assisted workflows, verification and review.</p>
+          <p class="mono muted">{c.experiments.allamOs.label}</p>
+          <h4>{c.experiments.allamOs.title}</h4>
+          <p class="muted">{c.experiments.allamOs.body}</p>
         </article>
         <article>
-          <p class="mono muted">Experiment / Cinema</p>
-          <h4>CINE26</h4>
-          <p>Exploring cinematic digital experiences.</p>
-          <a href="https://cine26.allamashraf.dev/">
-            Explore CINE26 <span aria-hidden="true">↗</span>
+          <p class="mono muted">{c.experiments.cine26.label}</p>
+          <h4>{c.experiments.cine26.title}</h4>
+          <p class="muted">{c.experiments.cine26.body}</p>
+          <a href={c.experiments.cine26.href}>
+            {c.experiments.cine26.linkLabel}<span aria-hidden="true">↗</span>
           </a>
         </article>
       </div>
@@ -135,114 +64,99 @@ const scenarios = fixtures.map((fixture, index) => ({
     border-top: 1px solid var(--hairline);
   }
 
-  .lab__head {
+  .lab__grid {
     display: grid;
-    gap: var(--s-5);
-    margin-bottom: var(--s-7);
+    gap: var(--s-7);
   }
 
-  .lab__notice {
-    color: var(--accent);
-    margin-bottom: var(--s-4);
-  }
-
-  .lab__scenarios {
-    display: grid;
-    gap: var(--s-3);
-  }
-
-  .lab__scenario {
-    border: 1px solid var(--line-inactive);
-    background: var(--surface);
-    min-width: 0;
-  }
-
-  .lab__scenario summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3);
-    padding: var(--s-4);
-    min-height: 48px;
-    cursor: pointer;
-    font-weight: 600;
-  }
-
-  .lab__scenario summary::after {
-    content: '+';
-    color: var(--accent);
-  }
-
-  .lab__scenario[open] summary::after {
-    content: '−';
-  }
-
-  .lab__score {
-    color: var(--accent);
-    margin-left: auto;
-  }
-
-  .lab__body {
-    padding: var(--s-4);
-    border-top: 1px solid var(--line-inactive);
-    display: grid;
-    gap: var(--s-5);
-  }
-
-  blockquote {
-    margin: 0;
-    padding-left: var(--s-4);
-    border-left: 2px solid var(--accent);
-  }
-
-  .lab__events {
+  .lab__copy {
     display: grid;
     gap: var(--s-4);
+    align-content: center;
+    justify-items: start;
   }
 
-  .lab__events > li {
-    min-width: 0;
-    padding-top: var(--s-3);
-    border-top: 1px solid var(--line-inactive);
-  }
-
-  .lab__events strong {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-mono);
-  }
-
-  .lab__events p,
-  .lab__events ul {
-    margin-top: var(--s-2);
-    font-size: var(--fs-small);
-  }
-
-  .lab__events ul {
-    list-style: disc;
-    padding-left: var(--s-5);
-  }
-
-  .lab__limit {
-    font-size: var(--fs-small);
-    margin-top: var(--s-4);
+  .lab__note {
+    color: var(--accent);
+    letter-spacing: 0.03em;
   }
 
   .lab__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-3);
-    margin-top: var(--s-5);
+    margin-top: var(--s-2);
   }
 
-  .lab__actions .btn {
-    white-space: normal;
+  .lab__preview {
+    display: grid;
+    gap: var(--s-5);
+    align-content: center;
+    padding: var(--s-5);
+    min-width: 0;
+    border: 1px solid var(--hairline);
+    background:
+      linear-gradient(135deg, rgb(196 255 0 / 4%), transparent 48%),
+      var(--surface);
+  }
+
+  .lab__flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+
+  .lab__node {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-width: 0;
+    min-height: 68px;
+    padding: var(--s-3);
+    border: 1px solid var(--line-inactive);
+    background: var(--bg);
+  }
+
+  .lab__node span {
+    color: var(--accent);
+  }
+
+  .lab__node strong {
+    font-size: var(--fs-small);
+    font-weight: 500;
+  }
+
+  .lab__lanes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--line-inactive);
+  }
+
+  .lab__lane {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding-inline: var(--s-3);
+    border: 1px solid var(--line-inactive);
+  }
+
+  .lab__lane--hot {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .lab__lane--warm {
+    border-style: dashed;
   }
 
   .lab__experiments {
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-5);
     margin-top: var(--s-8);
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--hairline);
   }
 
   .lab__projects {
@@ -263,40 +177,45 @@ const scenarios = fixtures.map((fixture, index) => ({
   }
 
   .lab__projects a {
-    min-height: 44px;
     display: inline-flex;
     align-items: center;
     gap: var(--s-2);
+    min-height: 44px;
     color: var(--accent);
   }
 
   @media (min-width: 768px) {
-    .lab__events,
-    .lab__projects {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .lab__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: var(--col-gap);
     }
 
-    .lab__scenario summary,
-    .lab__body {
-      padding: var(--s-5);
+    .lab__preview {
+      padding: var(--s-6);
+    }
+
+    .lab__experiments {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+      gap: var(--col-gap);
+    }
+
+    .lab__projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
-    .lab__head {
-      grid-template-columns: 1fr 1fr;
-      align-items: end;
-      gap: var(--col-gap);
-    }
-
-    .lab__events {
+    .lab__flow {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-  }
 
-  @media (max-width: 767px) {
-    .lab {
-      scroll-margin-top: 132px;
+    .lab__node {
+      min-height: 88px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
     }
   }
 </style>
