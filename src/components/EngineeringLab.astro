@@ -1,5 +1,6 @@
 ---
 import { systemsPlayground as c } from '../content/systems-playground';
+import Claim from './Claim.astro';
 ---
 
 <section class="section lab" id="labs" aria-labelledby="lab-title">
@@ -8,8 +9,8 @@ import { systemsPlayground as c } from '../content/systems-playground';
     <div class="lab__grid">
       <div class="lab__copy">
         <h2 id="lab-title" class="h2">{c.teaser.title}</h2>
-        <p class="lede">{c.teaser.body}</p>
-        <p class="lab__note mono">{c.teaser.note}</p>
+        <p class="lede"><Claim id="lf-overview" /></p>
+        <p class="lab__note mono"><Claim id="lf-demo-scope" /></p>
         <div class="lab__actions">
           <a class="btn btn--primary" href="/playground/">
             {c.teaser.primary}<span class="arrow" aria-hidden="true">→</span>
