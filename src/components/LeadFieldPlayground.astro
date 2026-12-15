@@ -30,8 +30,8 @@ const jsCopy = JSON.stringify({
     <div class="container">
     {draft ? <p class="lf__banner mono">{c.draftBanner}</p> : <p class="coord mono">{c.eyebrow}</p>}
     <h1 id="lf-title" class="lf__title">{c.title}</h1>
-    <p class="lede lf__intro">{c.intro}</p>
-      {!draft && <p class="lf__intro-note mono">{c.notice}</p>}
+    <p class="lede lf__intro"><Claim id="lf-overview" /></p>
+      {!draft && <p class="lf__intro-note mono"><Claim id="lf-scoring" /> <span aria-hidden="true">·</span> <Claim id="lf-demo-scope" /></p>}
     </div>
 
     <!-- v2: full-bleed stage -->
@@ -125,7 +125,7 @@ const jsCopy = JSON.stringify({
         <article>
           <p class="mono muted">0{index + 1} / Proof</p>
           <h3>{item.title}</h3>
-          <p class="muted">{item.body}</p>
+          <p class="muted"><Claim id={item.claimId} /></p>
         </article>
       ))}
     </section>
