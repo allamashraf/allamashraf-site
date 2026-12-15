@@ -7,10 +7,7 @@ test('homepage introduces the Systems Playground with a clear next step without 
   const lab = page.locator('#labs');
   await expect(lab.getByRole('heading', { name: 'Try the system, not just the story.' })).toBeVisible();
   await expect(lab).toContainText('no live CRM or messaging connection');
-  await expect(lab.getByRole('link', { name: /Open the Systems Playground/ })).toHaveAttribute(
-    'href',
-    '/playground/',
-  );
+  await expect(lab.getByRole('link', { name: /Open the Systems Playground/ })).toHaveAttribute('href', '/playground/');
   await expect(lab.getByRole('link', { name: /Read the lead-routing case study/ })).toHaveAttribute(
     'href',
     '/work/lead-routing-prototype/',
