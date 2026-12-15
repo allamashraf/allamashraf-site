@@ -80,6 +80,7 @@ const jsCopy = JSON.stringify({
             <label class="lf__toggle"><input type="checkbox" data-lf-budget /> {c.scorer.budget}</label>
             <label class="lf__toggle"><input type="checkbox" data-lf-phone aria-describedby="lf-phone-note" /> {c.scorer.phone}</label>
           </div>
+          <p class="lf__fine mono" id="lf-phone-note"><Claim id="lf-phone-flag" /></p>
           <button type="button" class="btn btn--primary" data-lf-route>{c.scorer.route} <span class="arrow" aria-hidden="true">→</span></button>
           <p class="lf__result" data-lf-result></p>
           <p class="lf__fine mono"><Claim id="lf-routing" /></p>
@@ -139,6 +140,7 @@ const jsCopy = JSON.stringify({
         <a class="btn" href="/work/lead-routing-prototype/">{c.cta.secondary}<span aria-hidden="true">↗</span></a>
       </div>
     </aside>
+    </div>
   </section>
 
 <script>
