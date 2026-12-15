@@ -1,5 +1,3 @@
-import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { ROUTES, SITE } from './routes';
 
@@ -29,7 +27,13 @@ for (const path of ROUTES) {
     const csp = page.locator('meta[http-equiv="content-security-policy"]');
     await expect(csp).toHaveCount(1);
     const policy = (await csp.getAttribute('content')) ?? '';
-    for (const d of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "script-src 'self'", "style-src 'self'"]) {
+    for (const d of [
+      "default-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "script-src 'self'",
+      "style-src 'self'",
+    ]) {
       expect(policy).toContain(d);
     }
 
@@ -50,11 +54,16 @@ test('unknown path serves the 404 page with HTTP 404', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Work', exact: true }).last()).toHaveAttribute('href', '/work/');
 });
 
-test('draft pages never ship in the production build (not even their assets)', async ({ request }) => {
+test('review-only draft stays unpublished while the public playground is indexable', async ({ request }) => {
   expect((await request.get('/draft/lead-field/')).status()).toBe(404);
-  expect(await (await request.get('/sitemap-0.xml')).text()).not.toContain('/draft/');
-  const assets = readdirSync(join(process.cwd(), 'dist', '_astro'));
-  expect(assets.filter((f) => /lead-field/i.test(f))).toEqual([]);
+  const publicPage = await request.get('/playground/');
+  expect(publicPage.status()).toBe(200);
+  const html = await publicPage.text();
+  expect(html).not.toContain('Review build · proposed copy · not for publication');
+  expect(html).not.toContain('name="robots" content="noindex"');
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  expect(sitemap).toContain(`${SITE}/playground/`);
+  expect(sitemap).not.toContain('/draft/');
 });
 
 test('sitemap and robots.txt are present', async ({ request }) => {

@@ -12,13 +12,14 @@ interface Props {
   description: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  ogImagePath?: string;
 }
 
-const { title, description, ogType = 'website', noindex = false } = Astro.props;
+const { title, description, ogType = 'website', noindex = false, ogImagePath } = Astro.props;
 const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const socialSlug = Astro.url.pathname.replace(/^\/+|\/+$/g, '').replaceAll('/', '-') || 'home';
-const socialImage = new URL(`/og/${socialSlug}.png`, SITE.url).href;
+const socialImage = new URL(ogImagePath ?? `/og/${socialSlug}.png`, SITE.url).href;
 const socialAlt = `${fullTitle} — GTM engineering, lead operations and automation`;
 
 // sameAs lists only links Allam has confirmed.

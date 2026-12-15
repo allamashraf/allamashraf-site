@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadFieldPlayground from '../components/LeadFieldPlayground.astro';
+import { systemsPlayground as c } from '../content/systems-playground';
+---
+
+<BaseLayout title={c.pageTitle} description={c.metaDescription} ogImagePath="/og/work-lead-routing-prototype.png">
+  <LeadFieldPlayground />
+</BaseLayout>

@@ -5,7 +5,7 @@ The approved upgraded mobile design remains the governing mobile implementation.
 
 ## Completed launch
 
-- Seven production HTML pages, including custom 404; project statuses and limitations retained.
+- Seven production HTML pages in the 1 November launch baseline, including custom 404; this proposed release adds the Systems Playground as page eight.
 - Clean public repository, protected main, required verify check, current base branch and resolved conversations. Force-push, deletion and administrator bypass blocked.
 - Manual workflow_dispatch deployment only; no automatic production deployment on push.
 - Name.com remains registrar and DNS provider: four A, four AAAA, www CNAME, retained ownership TXT and six mail MX plus SPF (17 records). Nameservers unchanged; no wildcard.
@@ -27,9 +27,11 @@ CI run 41221733662 validated f67f00e001f53ce7ae716bca7e7f0c567b2340d2 before mer
 
 ## Follow-up implementation
 
+- Proposed Systems Playground: public browser-only lead-operations simulator, using the existing scoring function, fictional data and no connected CRM or messaging. New page copy is PROPOSED until Allam reviews and approves it.
+
 - Desktop hero signal transfers to CLICK before the single pinned scene; complete mobile, reduced-motion, Save-Data and failed-chunk fallbacks remain.
 - npm prepare installs repository-local pre-commit checks: staged whitespace, redacted Gitleaks and staged-content formatting. Gitleaks 8.30.1 is required on PATH or through GITLEAKS_BIN. CI independently checks formatting, secrets and quality gates.
-- A required second-person PR approval is applied after this follow-up merges. Future PRs require another GitHub account with suitable review access; the author cannot approve their own PR.
+- PR policy: Allam is the sole approver. GitHub does not let a PR author approve their own PR, so the required-approval checkbox is disabled by owner decision. The pull-request requirement and required `verify` status check remain enabled; force-push, deletion and administrator bypass remain blocked.
 - LAUNCH_REPORT.md records live PageSpeed and LinkedIn Post Inspector results or their actual service/authentication blockers.
 
 ## Unfinished human verification

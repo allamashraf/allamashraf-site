@@ -29,8 +29,8 @@ const fmt = (b) => `${(b / KB).toFixed(1)}KB`;
 
 const files = walk(dist);
 const js = files.filter((f) => f.endsWith('.js'));
-// The Sprint 2 motion chunk (GSAP + ScrollTrigger + scene) is budgeted on its own.
-const isMotion = (f) => /gsap|ScrollTrigger|signal-path/i.test(f);
+// GSAP, the signal scene and the decorative Lead Field canvas have a separate motion budget.
+const isMotion = (f) => /gsap|ScrollTrigger|signal-path|lead-field-canvas/i.test(f);
 const ownJs = js.filter((f) => !isMotion(f));
 const motionJs = js.filter(isMotion);
 const css = files.filter((f) => f.endsWith('.css'));
