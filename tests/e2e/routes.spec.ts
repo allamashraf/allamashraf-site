@@ -27,7 +27,13 @@ for (const path of ROUTES) {
     const csp = page.locator('meta[http-equiv="content-security-policy"]');
     await expect(csp).toHaveCount(1);
     const policy = (await csp.getAttribute('content')) ?? '';
-    for (const d of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "script-src 'self'", "style-src 'self'"]) {
+    for (const d of [
+      "default-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "script-src 'self'",
+      "style-src 'self'",
+    ]) {
       expect(policy).toContain(d);
     }
 
