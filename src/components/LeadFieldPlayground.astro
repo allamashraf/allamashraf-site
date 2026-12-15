@@ -36,7 +36,7 @@ const jsCopy = JSON.stringify({
 
     <!-- v2: full-bleed stage -->
 
-    <div class="lf__stage" data-lf-stage>
+    <div class="lf__stage" data-lf-stage data-hit={example.label}>
       <p class="visually-hidden">{c.stage.description}</p>
       <svg class="lf__lines" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
         <path class="lf__in" d="M0 70 C 150 70, 300 250, 450 250" />
@@ -102,20 +102,25 @@ const jsCopy = JSON.stringify({
       <div class="lf__output">
         <div class="lf__js lf__scoreline" data-lf-js>
           <span class="mono muted">{c.scorer.scoreLabel}</span>
-          <span class="lf__score"><span data-lf-score>0</span><span class="lf__of">/ 100</span></span>
-          <span class="lf__badge mono" data-lf-label>COLD</span>
+          <span class="lf__score"><span data-lf-score>{example.score}</span><span class="lf__of">/ 100</span></span>
+          <span class="lf__badge mono" data-lf-label data-label={example.label}>{example.label.toUpperCase()}</span>
         </div>
-        <div class="lf__js lf__bar" data-lf-js aria-hidden="true"><span data-lf-bar></span></div>
+        <div class="lf__js lf__bar" data-lf-js aria-hidden="true"><span data-lf-bar style={`transform: scaleX(${example.score / 100})`}></span></div>
         <h3 class="lf__h3 mono">{c.scorer.rulesHeading}</h3>
         <ul class="lf__rules">
           {
-            ruleOrder.map((id) => (
-              <li data-rule={id}>
-                <span>{RULES[id].label}</span>
-                <span class="mono">{fmt(RULES[id].points)}</span>
-                <span class="visually-hidden" data-rule-state />
-              </li>
-            ))
+            ruleOrder.map((id) => {
+              const applied = example.fired.some((rule) => rule.id === id);
+              return (
+                <li data-rule={id} class:list={{ 'is-fired': applied }}>
+                  <span>{RULES[id].label}</span>
+                  <span class="mono">{fmt(RULES[id].points)}</span>
+                  <span class="visually-hidden" data-rule-state>
+                    {applied ? c.scorer.applied : c.scorer.notApplied}
+                  </span>
+                </li>
+              );
+            })
           }
         </ul>
       </div>
