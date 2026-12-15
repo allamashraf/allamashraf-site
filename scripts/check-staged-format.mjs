@@ -20,13 +20,8 @@ for (const file of files) {
     continue;
   }
   const options = await prettier.resolveConfig(file);
-  const source = staged.stdout.toString();
-  const formatted = await prettier.format(source, { ...options, filepath: file });
-  if (formatted !== source) {
+  if (!(await prettier.check(staged.stdout.toString(), { ...options, filepath: file }))) {
     console.error(`Formatting required: ${file}`);
-    console.error('--- FORMATTED BEGIN ---');
-    console.error(formatted);
-    console.error('--- FORMATTED END ---');
     failed = true;
   }
 }
