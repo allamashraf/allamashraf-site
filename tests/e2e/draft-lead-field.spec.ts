@@ -103,7 +103,10 @@ test.describe('no JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('rules and a worked example are shown; no dead inputs', async ({ page }) => {
     await page.goto(URL);
-    await expect(page.locator('[data-lf-message]')).toBeHidden();
+    await expect(page.locator('[data-lf-message]')).toBeVisible();
+    await expect(page.locator('[data-lf-message]')).toBeDisabled();
+    await expect(page.locator('[data-lf-route]')).toBeDisabled();
+    await expect(page.locator('[data-lf-example]').first()).toBeDisabled();
     await expect(page.locator('[data-lf-nojs]')).toBeVisible();
     await expect(page.locator('[data-lf-nojs]')).toContainText('65 / 100 · Hot');
     await expect(page.locator('[data-rule]')).toHaveCount(6);
