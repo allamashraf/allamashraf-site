@@ -6,6 +6,7 @@ import SignalPath from '../components/SignalPath.astro';
 import CaseCard from '../components/CaseCard.astro';
 import CapabilityGroup from '../components/CapabilityGroup.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import EngineeringLab from '../components/EngineeringLab.astro';
 import Claim from '../components/Claim.astro';
 import { approach, capabilities, work } from '../content/copy';
 import { SITE } from '../config/site';
@@ -37,6 +38,8 @@ const [first, ...rest] = cases;
       </div>
     </div>
   </section>
+
+  <EngineeringLab />
 
   <section class="section" id="capabilities" aria-labelledby="cap-title">
     <div class="container">
