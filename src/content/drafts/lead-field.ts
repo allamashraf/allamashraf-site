@@ -1,4 +1,4 @@
-// Review-build alias. The shared Systems Playground copy is proposed until Allam approves it.
+// Shared alias for the mobile demo and review-only draft route. Copy remains proposed until Allam approves it.
 import { systemsPlayground } from '../systems-playground';
 
 export const leadField = {
