@@ -8,25 +8,49 @@ import Claim from './Claim.astro';
     <p class="coord mono">{c.teaser.eyebrow}</p>
     <div class="lab__grid">
       <div class="lab__copy">
-        <h2 id="lab-title" class="h2">{c.teaser.title}</h2>
-        <p class="lede"><Claim id="lf-overview" /></p>
-        <p class="lab__note mono"><Claim id="lf-demo-scope" /></p>
+        <h2 id="lab-title" class="h2">
+          {c.teaser.title}
+        </h2>
+        <p class="lede">
+          <Claim id="lf-overview" />
+        </p>
+        <p class="lab__note mono">
+          <Claim id="lf-demo-scope" />
+        </p>
         <div class="lab__actions">
           <a class="btn btn--primary" href="/playground/">
-            {c.teaser.primary}<span class="arrow" aria-hidden="true">→</span>
+            {c.teaser.primary}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
           </a>
           <a class="btn" href="/work/lead-routing-prototype/">
-            {c.teaser.secondary}<span class="arrow" aria-hidden="true">↗</span>
+            {c.teaser.secondary}
+            <span class="arrow" aria-hidden="true">
+              ↗
+            </span>
           </a>
         </div>
       </div>
 
       <div class="lab__preview" aria-hidden="true">
         <div class="lab__flow">
-          <div class="lab__node"><span class="mono">01</span><strong>Capture</strong></div>
-          <div class="lab__node"><span class="mono">02</span><strong>Qualify</strong></div>
-          <div class="lab__node"><span class="mono">03</span><strong>Route</strong></div>
-          <div class="lab__node"><span class="mono">04</span><strong>Respond</strong></div>
+          <div class="lab__node">
+            <span class="mono">01</span>
+            <strong>Capture</strong>
+          </div>
+          <div class="lab__node">
+            <span class="mono">02</span>
+            <strong>Qualify</strong>
+          </div>
+          <div class="lab__node">
+            <span class="mono">03</span>
+            <strong>Route</strong>
+          </div>
+          <div class="lab__node">
+            <span class="mono">04</span>
+            <strong>Respond</strong>
+          </div>
         </div>
         <div class="lab__lanes">
           <span class="lab__lane lab__lane--hot mono">Hot</span>
@@ -38,7 +62,9 @@ import Claim from './Claim.astro';
 
     <aside class="lab__experiments" aria-labelledby="lab-experiments-title">
       <div>
-        <h3 id="lab-experiments-title" class="h3">{c.experiments.title}</h3>
+        <h3 id="lab-experiments-title" class="h3">
+          {c.experiments.title}
+        </h3>
         <p class="muted">{c.experiments.intro}</p>
       </div>
       <div class="lab__projects">
@@ -52,7 +78,8 @@ import Claim from './Claim.astro';
           <h4>{c.experiments.cine26.title}</h4>
           <p class="muted">{c.experiments.cine26.body}</p>
           <a href={c.experiments.cine26.href}>
-            {c.experiments.cine26.linkLabel}<span aria-hidden="true">↗</span>
+            {c.experiments.cine26.linkLabel}
+            <span aria-hidden="true">↗</span>
           </a>
         </article>
       </div>
@@ -96,9 +123,7 @@ import Claim from './Claim.astro';
     padding: var(--s-5);
     min-width: 0;
     border: 1px solid var(--hairline);
-    background:
-      linear-gradient(135deg, rgb(196 255 0 / 4%), transparent 48%),
-      var(--surface);
+    background: linear-gradient(135deg, rgb(196 255 0 / 4%), transparent 48%), var(--surface);
   }
 
   .lab__flow {
