@@ -1,4 +1,8 @@
 // Loaded after fonts and a painted frame. All content and navigation already work.
+if (document.querySelector('[data-lf]')) {
+  import('./lead-field-page').catch(() => { /* The static worked example remains available. */ });
+}
+
 const header = document.querySelector<HTMLElement>('[data-site-header]');
 const sentinel = document.querySelector<HTMLElement>('[data-header-sentinel]');
 if (header && sentinel && 'IntersectionObserver' in window) {
