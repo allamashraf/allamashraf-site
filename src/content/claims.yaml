@@ -418,3 +418,20 @@ lab-gesture:
   text: "A personal gesture-input experiment."
   status: NEEDS_EVIDENCE
   evidenceRef: "Asset checklist item 10"
+
+# ---- Systems Playground (browser-only demonstration) --------------------
+lf-privacy:
+  text: "This simulator runs in the visitor's browser; enquiry text is not sent or stored."
+  status: VERIFIED
+  evidenceRef: "src/scripts/lead-field-page.ts and tests/e2e/systems-playground.spec.ts network and storage assertions"
+  copy: PROPOSED
+lf-phone-flag:
+  text: "The phone-validity checkbox is an assumed input; the simulator does not verify a phone number."
+  status: VERIFIED
+  evidenceRef: "LeadFieldPlayground.astro and src/scripts/lead-field-page.ts; no phone-number input or validation logic"
+  copy: PROPOSED
+lf-routing:
+  text: "The simulator rotates assignments across three fictional representatives and does not create CRM records, tasks or notifications."
+  status: VERIFIED
+  evidenceRef: "src/lib/lead-score.ts, src/scripts/lead-field-page.ts and tests/e2e/systems-playground.spec.ts"
+  copy: PROPOSED
