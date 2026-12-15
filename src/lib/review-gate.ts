@@ -12,6 +12,9 @@ export function evaluateReviewGate({ evidence, sensitive, external, approved }: 
   if (external && !approved)
     return { decision: 'Hold for approval', reason: 'A human must authorise the external action.' };
   if (external)
-    return { decision: 'Eligible for action review', reason: 'Evidence and approval are present; nothing is executed.' };
+    return {
+      decision: 'Eligible for action review',
+      reason: 'Evidence and approval are present; nothing is executed.',
+    };
   return { decision: 'Ready for human review', reason: 'Evidence is present and no external action is requested.' };
 }

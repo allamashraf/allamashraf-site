@@ -7,7 +7,9 @@ const initial = evaluateReviewGate({ evidence: true, sensitive: false, external:
 <section class="gate" id="review-gate" data-review-gate data-copy-status="PROPOSED" aria-labelledby="gate-title">
   <div class="gate__heading">
     <p class="coord mono">02 / AI workflow controls</p>
-    <h2 class="h2" id="gate-title">Before an agent acts.</h2>
+    <h2 class="h2" id="gate-title">
+      Before an agent acts.
+    </h2>
     <p class="lede">
       Explore how an illustrative review policy handles evidence, sensitive information and permission before an
       AI-assisted workflow can progress.
@@ -36,21 +38,37 @@ const initial = evaluateReviewGate({ evidence: true, sensitive: false, external:
           The human owner has approved the action
         </label>
       </fieldset>
-      <noscript><p class="muted">The controls require JavaScript. The worked decision and rules remain available.</p></noscript>
+      <noscript>
+        <p class="muted">The controls require JavaScript. The worked decision and rules remain available.</p>
+      </noscript>
     </div>
     <div class="gate__result" role="status">
       <p class="mono muted">Decision / policy output</p>
-      <p class="gate__decision" data-gate-decision>{initial.decision}</p>
+      <p class="gate__decision" data-gate-decision>
+        {initial.decision}
+      </p>
       <p data-gate-reason>{initial.reason}</p>
       <p class="gate__note mono">No real action is executed.</p>
     </div>
   </div>
 
   <ol class="gate__rules" aria-label="Policy order">
-    <li><span class="mono">01 / Privacy</span><strong>Redact sensitive material first.</strong></li>
-    <li><span class="mono">02 / Evidence</span><strong>Hold if a source is missing.</strong></li>
-    <li><span class="mono">03 / Authority</span><strong>Require approval for external actions.</strong></li>
-    <li><span class="mono">04 / Review</span><strong>Leave the final decision with a human.</strong></li>
+    <li>
+      <span class="mono">01 / Privacy</span>
+      <strong>Redact sensitive material first.</strong>
+    </li>
+    <li>
+      <span class="mono">02 / Evidence</span>
+      <strong>Hold if a source is missing.</strong>
+    </li>
+    <li>
+      <span class="mono">03 / Authority</span>
+      <strong>Require approval for external actions.</strong>
+    </li>
+    <li>
+      <span class="mono">04 / Review</span>
+      <strong>Leave the final decision with a human.</strong>
+    </li>
   </ol>
 </section>
 
