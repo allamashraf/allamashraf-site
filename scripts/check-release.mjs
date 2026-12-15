@@ -15,8 +15,8 @@ const assetExists = ref => {
 };
 
 if (existsSync(join(dist, 'draft'))) errors.push('Draft routes are present in the production build.');
-if (html.length !== 7) errors.push(`Expected seven production HTML pages, found ${html.length}.`);
-for (const route of ['index.html','work/index.html','about/index.html','work/interactive-showroom/index.html','work/hotel-lead-capture/index.html','work/lead-routing-prototype/index.html','404.html']) {
+if (html.length !== 8) errors.push(`Expected eight production HTML pages, found ${html.length}.`);
+for (const route of ['index.html','playground/index.html','work/index.html','about/index.html','work/interactive-showroom/index.html','work/hotel-lead-capture/index.html','work/lead-routing-prototype/index.html','404.html']) {
   if (!existsSync(join(dist,route))) errors.push(`Missing required page ${route}.`);
 }
 for (const file of html) {
