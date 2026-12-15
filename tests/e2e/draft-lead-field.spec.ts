@@ -38,8 +38,8 @@ test('keyboard: type, toggle and route with Enter; result is announced', async (
 
 test('privacy: nothing typed is sent, stored or put in the URL', async ({ page }) => {
   await page.goto(URL);
-  await page.waitForLoadState('load');
-  await page.waitForTimeout(1500); // let the lazy canvas chunk load first
+  await expect(page.getByLabel('Enquiry message (Arabic or English)')).toBeVisible();
+  await expect(page.locator('[data-lf-stage]')).toHaveClass(/is-live/); // let the lazy canvas chunk load first
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
   await page.getByLabel('Enquiry message (Arabic or English)').fill('عايز أعمل معاينة النهارده');
