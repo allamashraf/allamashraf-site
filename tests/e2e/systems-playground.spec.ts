@@ -3,15 +3,17 @@ import { expect, test } from '@playwright/test';
 const URL = '/playground/';
 const CANVAS = /lead-field-canvas/;
 
-test('public playground is indexable, linked from navigation and included in the sitemap', async ({ page, request }) => {
+test('public playground is indexable, linked from navigation and included in the sitemap', async ({
+  page,
+  request,
+}) => {
   await page.goto(URL);
   await expect(page).toHaveTitle(/Systems Playground · Allam Ashraf/);
   await expect(page.getByRole('heading', { level: 1, name: 'Lead Operations Simulator' })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Playground' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
+  await expect(
+    page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Playground' }),
+  ).toHaveAttribute('aria-current', 'page');
   expect(await (await request.get('/sitemap-0.xml')).text()).toContain('https://allamashraf.dev/playground/');
 });
 
@@ -28,9 +30,7 @@ test('keyboard: type, toggle and route with Enter; the decision is announced', a
   await expect(page.locator('[data-lf-result]')).toHaveText(
     'Illustrative assignment Rep A · Hot · suggested follow-up in 1 day',
   );
-  await expect(page.locator('[data-lf-live]')).toContainText(
-    'Score 75 of 100, Hot. Illustrative assignment Rep A',
-  );
+  await expect(page.locator('[data-lf-live]')).toContainText('Score 75 of 100, Hot. Illustrative assignment Rep A');
   await expect(page.locator('[data-lf-stage]')).toHaveAttribute('data-hit', 'Hot');
   await page.getByRole('button', { name: /Run the simulation/ }).click();
   await expect(page.locator('[data-lf-result]')).toContainText('Rep B');
