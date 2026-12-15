@@ -119,7 +119,8 @@ const jsCopy = JSON.stringify({
       </div>
     </div>
 
-    <div class="lf__proof" aria-label="What this demonstration shows">
+    <section class="lf__proof" aria-labelledby="lf-proof-title">
+      <h2 id="lf-proof-title" class="visually-hidden">What this demonstration shows</h2>
       {c.proof.map((item, index) => (
         <article>
           <p class="mono muted">0{index + 1} / Proof</p>
@@ -127,7 +128,7 @@ const jsCopy = JSON.stringify({
           <p class="muted">{item.body}</p>
         </article>
       ))}
-    </div>
+    </section>
     <p class="lf__fine mono lf__privacy"><Claim id="lf-privacy" /></p>
     <aside class="lf__next" aria-labelledby="lf-next-title">
       <div>
