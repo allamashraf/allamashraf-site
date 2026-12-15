@@ -5,6 +5,7 @@
       "startServerReadyPattern": "serving",
       "url": [
         "http://127.0.0.1:4500/",
+        "http://127.0.0.1:4500/playground/",
         "http://127.0.0.1:4500/work/",
         "http://127.0.0.1:4500/work/lead-routing-prototype/",
         "http://127.0.0.1:4500/about/"
