@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// "Lead Field" draft. Only the review build (:4402) contains it; prod 404s (routes.spec).
+// Review-only alias for the public Systems Playground. Production serves /playground/ instead.
 test.use({ baseURL: 'http://127.0.0.1:4402' });
 const URL = '/draft/lead-field/';
 const CANVAS = /lead-field-canvas/;
@@ -18,18 +18,18 @@ test('noindex, not in the sitemap, and not linked from any page', async ({ page,
 
 test('keyboard: type, toggle and route with Enter; result is announced', async ({ page }) => {
   await page.goto(URL);
-  const input = page.getByLabel('Lead message, in Arabic or English');
+  const input = page.getByLabel('Enquiry message (Arabic or English)');
   await input.focus();
   await page.keyboard.type('Can I book a viewing? Payment in cash.');
   await expect(page.locator('[data-lf-score]')).toHaveText('50');
-  await page.getByLabel('Budget given').press('Space');
+  await page.getByLabel('Budget confirmed').press('Space');
   await expect(page.locator('[data-lf-score]')).toHaveText('75');
   await input.press('Enter');
-  await expect(page.locator('[data-lf-result]')).toHaveText('Routed to Rep A · Hot · follow-up in 1 day');
+  await expect(page.locator('[data-lf-result]')).toHaveText('Illustrative assignment Rep A · Hot · suggested follow-up in 1 day');
   await expect(page.locator('[data-lf-live]')).toContainText('Score 75 of 100, Hot. Routed to Rep A');
   await expect(page.locator('[data-lf-stage]')).toHaveAttribute('data-hit', 'Hot');
   // Round-robin moves on.
-  await page.getByRole('button', { name: /Route this lead/ }).click();
+  await page.getByRole('button', { name: /Run the simulation/ }).click();
   await expect(page.locator('[data-lf-result]')).toContainText('Rep B');
   // Fired rules are exposed as text, not colour alone.
   await expect(page.locator('[data-rule="visit"] [data-rule-state]')).toHaveText('applied');
@@ -42,9 +42,9 @@ test('privacy: nothing typed is sent, stored or put in the URL', async ({ page }
   await page.waitForTimeout(1500); // let the lazy canvas chunk load first
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
-  await page.getByLabel('Lead message, in Arabic or English').fill('عايز أعمل معاينة النهارده 01012345678');
-  await page.getByLabel('Valid phone').check();
-  await page.getByRole('button', { name: /Route this lead/ }).click();
+  await page.getByLabel('Lead message, in Arabic or English').fill('عايز أعمل معاينة النهارده');
+  await page.getByLabel('Phone marked valid (assumed)').check();
+  await page.getByRole('button', { name: /Run the simulation/ }).click();
   await page.waitForTimeout(500);
   expect(requests).toEqual([]);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, '']);
