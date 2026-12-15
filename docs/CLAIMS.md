@@ -36,3 +36,5 @@ Mono text plus border style, never colour alone: DELIVERED (solid), UNRELEASED (
 ## Systems Playground
 
 The public simulator uses the existing local scoring function and three fictional representatives. Its browser-only, assumed-phone-flag and no-external-side-effects statements are tracked as `lf-privacy`, `lf-phone-flag` and `lf-routing` in `src/content/claims.yaml`. The evidence is the shipped source plus the matching Playwright assertions. These statements are technically verified; the new public wording remains proposed until Allam approves it.
+
+The proposed AI review-controls exercise is a deterministic policy demonstration, not a model or deployed AI integration. Its rule order and behaviour are implemented in `src/lib/review-gate.ts` and covered by unit and browser tests. It takes only boolean inputs, sends nothing and executes no external action. The wording and navigation remain proposed for owner review.

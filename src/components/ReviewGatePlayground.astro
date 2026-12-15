@@ -1,0 +1,176 @@
+---
+import { evaluateReviewGate } from '../lib/review-gate';
+
+const initial = evaluateReviewGate({ evidence: true, sensitive: false, external: true, approved: false });
+---
+
+<section class="gate" id="review-gate" data-review-gate data-copy-status="PROPOSED" aria-labelledby="gate-title">
+  <div class="gate__heading">
+    <p class="coord mono">02 / AI workflow controls</p>
+    <h2 class="h2" id="gate-title">Before an agent acts.</h2>
+    <p class="lede">
+      Explore how an illustrative review policy handles evidence, sensitive information and permission before an
+      AI-assisted workflow can progress.
+    </p>
+    <p class="gate__note mono">Rule-based simulation · no AI model, external action or real data</p>
+  </div>
+
+  <div class="gate__console">
+    <div class="gate__controls">
+      <fieldset data-gate-controls disabled>
+        <legend class="gate__legend">Set the conditions</legend>
+        <label>
+          <input type="checkbox" data-gate-evidence checked />
+          Supporting evidence is available
+        </label>
+        <label>
+          <input type="checkbox" data-gate-sensitive />
+          Input contains sensitive information
+        </label>
+        <label>
+          <input type="checkbox" data-gate-external checked />
+          An external action is requested
+        </label>
+        <label>
+          <input type="checkbox" data-gate-approved />
+          The human owner has approved the action
+        </label>
+      </fieldset>
+      <noscript><p class="muted">The controls require JavaScript. The worked decision and rules remain available.</p></noscript>
+    </div>
+    <div class="gate__result" role="status">
+      <p class="mono muted">Decision / policy output</p>
+      <p class="gate__decision" data-gate-decision>{initial.decision}</p>
+      <p data-gate-reason>{initial.reason}</p>
+      <p class="gate__note mono">No real action is executed.</p>
+    </div>
+  </div>
+
+  <ol class="gate__rules" aria-label="Policy order">
+    <li><span class="mono">01 / Privacy</span><strong>Redact sensitive material first.</strong></li>
+    <li><span class="mono">02 / Evidence</span><strong>Hold if a source is missing.</strong></li>
+    <li><span class="mono">03 / Authority</span><strong>Require approval for external actions.</strong></li>
+    <li><span class="mono">04 / Review</span><strong>Leave the final decision with a human.</strong></li>
+  </ol>
+</section>
+
+<style>
+  .gate {
+    display: grid;
+    gap: var(--s-6);
+    margin-top: var(--s-9);
+    padding-top: var(--s-7);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .gate__heading {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .gate__heading .coord {
+    margin-bottom: 0;
+  }
+
+  .gate__note {
+    color: var(--accent);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .gate__console {
+    display: grid;
+    border: 1px solid var(--line-inactive);
+    background: var(--surface);
+  }
+
+  .gate__controls,
+  .gate__result {
+    min-width: 0;
+    padding: var(--s-5);
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--s-3);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .gate__legend {
+    margin-bottom: var(--s-4);
+    font: 600 1.25rem/1.3 var(--ff-display);
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  input {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  .gate__result {
+    display: grid;
+    align-content: center;
+    gap: var(--s-3);
+    border-top: 1px solid var(--line-inactive);
+    background: var(--bg);
+  }
+
+  .gate__decision {
+    color: var(--accent);
+    font: 600 clamp(1.5rem, 3vw, 2.5rem)/1.15 var(--ff-display);
+  }
+
+  .gate__rules {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .gate__rules li {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--line-inactive);
+  }
+
+  .gate__rules span {
+    color: var(--muted);
+  }
+
+  .gate__rules strong {
+    font-weight: 500;
+  }
+
+  @media (min-width: 768px) {
+    .gate__console {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gate__controls,
+    .gate__result {
+      padding: var(--s-6);
+    }
+
+    .gate__result {
+      border-top: 0;
+      border-left: 1px solid var(--line-inactive);
+    }
+
+    .gate__rules {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { systemsPlayground as c } from '../content/systems-playground';
 import Claim from './Claim.astro';
+import ReviewGatePlayground from './ReviewGatePlayground.astro';
 import { RULES, scoreLead, type RuleId } from '../lib/lead-score';
 
 interface Props {
@@ -36,9 +37,15 @@ const jsCopy = JSON.stringify({
       <Claim id="lf-overview" />
     </p>
     {!draft && (
-      <p class="lf__intro-note mono">
-        <Claim id="lf-scoring" /> <span aria-hidden="true">·</span> <Claim id="lf-demo-scope" />
-      </p>
+      <>
+        <p class="lf__intro-note mono">
+          <Claim id="lf-scoring" /> <span aria-hidden="true">·</span> <Claim id="lf-demo-scope" />
+        </p>
+        <div class="lf__jump" data-copy-status="PROPOSED">
+          <a class="btn btn--primary" href="#lead-simulator">Try lead scoring <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#review-gate">Explore AI review controls <span aria-hidden="true">↓</span></a>
+        </div>
+      </>
     )}
   </div>
 
@@ -72,7 +79,7 @@ const jsCopy = JSON.stringify({
   </div>
 
   <div class="container">
-    <div class="lf__panel">
+    <div class="lf__panel" id="lead-simulator">
       <div class="lf__input">
         <h2 class="lf__h2">{c.scorer.heading}</h2>
 
@@ -188,6 +195,7 @@ const jsCopy = JSON.stringify({
     <p class="lf__fine mono lf__privacy">
       <Claim id="lf-privacy" />
     </p>
+    {!draft && <ReviewGatePlayground />}
     <aside class="lf__next" aria-labelledby="lf-next-title">
       <div>
         <p class="coord mono">{c.cta.eyebrow}</p>
@@ -575,6 +583,14 @@ const jsCopy = JSON.stringify({
   .lf__proof h3 {
     font-size: 1.125rem;
     line-height: 1.2;
+  }
+
+  .lf__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: calc(-1 * var(--s-4));
+    margin-bottom: var(--s-7);
   }
 
   .lf__privacy {

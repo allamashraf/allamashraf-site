@@ -2,9 +2,36 @@
 // Privacy: no <form>, no network, no storage; the message never leaves this page.
 import { nextRep, scoreLead, type LeadLabel } from '../lib/lead-score';
 import type { LeadField } from './lead-field-canvas';
+import { evaluateReviewGate } from '../lib/review-gate';
 
 const root = document.querySelector<HTMLElement>('[data-lf]');
 if (root) init(root);
+
+const gate = document.querySelector<HTMLElement>('[data-review-gate]');
+if (gate) {
+  const controls = gate.querySelector<HTMLFieldSetElement>('[data-gate-controls]');
+  const evidence = gate.querySelector<HTMLInputElement>('[data-gate-evidence]');
+  const sensitive = gate.querySelector<HTMLInputElement>('[data-gate-sensitive]');
+  const external = gate.querySelector<HTMLInputElement>('[data-gate-external]');
+  const approved = gate.querySelector<HTMLInputElement>('[data-gate-approved]');
+  const decision = gate.querySelector<HTMLElement>('[data-gate-decision]');
+  const reason = gate.querySelector<HTMLElement>('[data-gate-reason]');
+  if (controls && evidence && sensitive && external && approved && decision && reason) {
+    controls.disabled = false;
+    const render = () => {
+      const result = evaluateReviewGate({
+        evidence: evidence.checked,
+        sensitive: sensitive.checked,
+        external: external.checked,
+        approved: approved.checked,
+      });
+      decision.textContent = result.decision;
+      reason.textContent = result.reason;
+    };
+    controls.addEventListener('change', render);
+    render();
+  }
+}
 
 function init(root: HTMLElement) {
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel);
