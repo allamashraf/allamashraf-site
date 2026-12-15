@@ -26,7 +26,9 @@ test('keyboard: type, toggle and route with Enter; result is announced', async (
   await page.getByLabel('Budget confirmed').press('Space');
   await expect(page.locator('[data-lf-score]')).toHaveText('75');
   await input.press('Enter');
-  await expect(page.locator('[data-lf-result]')).toHaveText('Illustrative assignment Rep A · Hot · suggested follow-up in 1 day');
+  await expect(page.locator('[data-lf-result]')).toHaveText(
+    'Illustrative assignment Rep A · Hot · suggested follow-up in 1 day',
+  );
   await expect(page.locator('[data-lf-live]')).toContainText('Score 75 of 100, Hot. Illustrative assignment Rep A');
   await expect(page.locator('[data-lf-stage]')).toHaveAttribute('data-hit', 'Hot');
   // Round-robin moves on.
@@ -80,7 +82,9 @@ test.describe('mobile', () => {
     await expect(page.locator('[data-lf-result]')).toContainText('Cold');
     expect(chunks).toEqual([]);
     await expect(page.locator('[data-lf-stage]')).not.toHaveClass(/is-live/);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+    ).toBeLessThanOrEqual(0);
   });
 });
 
@@ -118,7 +122,9 @@ for (const width of [375, 1440]) {
   test(`axe: no serious/critical issues @ ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(URL);
-    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const r = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
     const serious = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });
