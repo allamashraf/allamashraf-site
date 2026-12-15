@@ -1,6 +1,8 @@
 // Proposed copy for the public Systems Playground. Allam must approve wording before merge.
 export const systemsPlayground = {
   status: 'PROPOSED' as const,
+  pageTitle: 'Systems Playground',
+  navigationLabel: 'Playground',
   draftBanner: 'Review build · proposed copy · not for publication',
   eyebrow: 'Systems Playground / Lead operations',
   title: 'Lead Operations Simulator',
@@ -26,7 +28,6 @@ export const systemsPlayground = {
     ],
     budget: 'Budget confirmed',
     phone: 'Phone marked valid (assumed)',
-    phoneNote: 'The phone flag is an assumed input. This demo does not validate a real phone number.',
     route: 'Run the simulation',
     scoreLabel: 'Priority score',
     rulesHeading: 'Scoring rules',
@@ -34,8 +35,6 @@ export const systemsPlayground = {
     notApplied: 'not applied',
     routedTo: 'Illustrative assignment',
     followUp: (days: number) => `suggested follow-up in ${days} day${days === 1 ? '' : 's'}`,
-    routingNote:
-      'Round-robin across three fictional reps. No CRM record, task or notification is created.',
     noScript: 'Interactive scoring needs JavaScript. The rules and a worked example are still available below.',
     exampleHeading: 'Worked example',
   },
