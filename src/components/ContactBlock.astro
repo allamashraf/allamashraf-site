@@ -11,24 +11,29 @@ import EngineeringLab from './EngineeringLab.astro';
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="container">
     <p class="coord mono">05 / Contact</p>
-    <h2 id="contact-title" class="contact__title">{contact.title}</h2>
+    <h2 id="contact-title" class="contact__title">
+      {contact.title}
+    </h2>
     <div class="grid contact__grid">
       <div class="contact__channels">
         {emailPublished && <CopyEmail />}
         <p class="contact__linkedin">
-          {
-            SITE.linkedinUrl ? (
-              <a class="btn" href={SITE.linkedinUrl} rel="me" data-linkedin>
-                {contact.linkedin} <span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <Claim id="linkedin-url" />
-            )
-          }
+          {SITE.linkedinUrl ? (
+            <a class="btn" href={SITE.linkedinUrl} rel="me" data-linkedin>
+              {contact.linkedin}{' '}
+              <span class="arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          ) : (
+            <Claim id="linkedin-url" />
+          )}
         </p>
       </div>
       <div class="contact__facts">
-        <p class="contact__availability" data-availability>{SITE.availability}</p>
+        <p class="contact__availability" data-availability>
+          {SITE.availability}
+        </p>
         <p class="muted">Based in {SITE.location}.</p>
       </div>
     </div>
