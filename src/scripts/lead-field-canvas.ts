@@ -1,4 +1,4 @@
-// "Lead Field" particle layer, v2 (Canvas 2D, desktop only, lazy-loaded after load).
+// Systems Playground particle layer, v2 (Canvas 2D, desktop only, lazy-loaded after load).
 // Purely decorative: the static SVG diagram and the scorer work without it.
 // Geometry shares the SVG's 1000×500 coordinate space so particles follow the drawn lanes.
 //
