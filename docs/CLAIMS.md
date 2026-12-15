@@ -29,3 +29,7 @@ Mono text plus border style, never colour alone: DELIVERED (solid), UNRELEASED (
 - A claim that contains `[[PLACEHOLDER` cannot be `VERIFIED` or `USER_REPORTED` (schema error).
 - No figure (conversion, volume, revenue, file size, test count) becomes `VERIFIED` without evidence Allam holds.
 - AOG Developments is a former employer: past tense, period `2025 – 2026`.
+
+## Systems Playground
+
+The public simulator uses the existing local scoring function and three fictional representatives. Its browser-only, assumed-phone-flag and no-external-side-effects statements are tracked as `lf-privacy`, `lf-phone-flag` and `lf-routing` in `src/content/claims.yaml`. The evidence is the shipped source plus the matching Playwright assertions. These statements are technically verified; the new public wording remains proposed until Allam approves it.
