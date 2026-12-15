@@ -6,7 +6,7 @@ test('homepage introduces the Systems Playground with a clear next step without 
   await page.goto('/');
   const lab = page.locator('#labs');
   await expect(lab.getByRole('heading', { name: 'Try the system, not just the story.' })).toBeVisible();
-  await expect(lab).toContainText('Browser-only simulation');
+  await expect(lab).toContainText('no live CRM or messaging connection');
   await expect(lab.getByRole('link', { name: /Open the Systems Playground/ })).toHaveAttribute(
     'href',
     '/playground/',
