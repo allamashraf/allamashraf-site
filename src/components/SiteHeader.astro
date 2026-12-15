@@ -1,9 +1,10 @@
 ---
 import { SITE } from '../config/site';
 import { mobileCopy } from '../content/mobile';
+import { systemsPlayground } from '../content/systems-playground';
 const path = Astro.url.pathname;
 const links = [
-  { href: '/playground/', label: 'Playground', match: (p: string) => p.startsWith('/playground/') },
+  { href: '/playground/', label: systemsPlayground.navigationLabel, match: (p: string) => p.startsWith('/playground/') },
   { href: '/work/', label: 'Work', match: (p: string) => p.startsWith('/work/') },
   { href: '/about/', label: 'About', match: (p: string) => p.startsWith('/about/') },
   { href: '/#contact', label: 'Contact', match: () => false },
