@@ -6,11 +6,7 @@ export const systemsPlayground = {
   draftBanner: 'Review build · proposed copy · not for publication',
   eyebrow: 'Systems Playground / Lead operations',
   title: 'Lead Operations Simulator',
-  intro:
-    'Run a fictional enquiry through transparent scoring rules. Change the inputs, inspect every rule, and see an illustrative priority and rep assignment.',
-  metaDescription:
-    'Explore a browser-only lead scoring and routing demo with fictional enquiries, transparent rules and no live CRM connection.',
-  notice: 'Rule-based simulation · fictional data · no live CRM or messaging',
+  metaDescription: 'Explore the Systems Playground: a transparent lead-operations demonstration by Allam Ashraf.',
   stage: {
     gate: 'Scoring gate',
     illustrative: 'Illustrative · fictional data',
@@ -39,18 +35,9 @@ export const systemsPlayground = {
     exampleHeading: 'Worked example',
   },
   proof: [
-    {
-      title: 'Explainable rules',
-      body: 'Every score shows the exact rules that fired and the points each rule added or removed.',
-    },
-    {
-      title: 'Deterministic routing',
-      body: 'The result is assigned to a fictional rep using a local round-robin sequence.',
-    },
-    {
-      title: 'Honest boundaries',
-      body: 'The simulation does not connect to a CRM, verify phone numbers, or send messages.',
-    },
+    { title: 'Explainable rules', claimId: 'lf-explainable' },
+    { title: 'Deterministic routing', claimId: 'lf-routing' },
+    { title: 'Honest boundaries', claimId: 'lf-demo-scope' },
   ],
   cta: {
     eyebrow: 'What would this look like in your team?',
@@ -62,11 +49,8 @@ export const systemsPlayground = {
   teaser: {
     eyebrow: 'Systems Playground / Interactive evidence',
     title: 'Try the system, not just the story.',
-    body:
-      'Run a fictional enquiry through the scoring rules and inspect how its priority and illustrative assignment are decided.',
     primary: 'Open the Systems Playground',
     secondary: 'Read the lead-routing case study',
-    note: 'Browser-only simulation · fictional data · no live CRM or messaging',
   },
   experiments: {
     title: 'Experiments beyond GTM',
