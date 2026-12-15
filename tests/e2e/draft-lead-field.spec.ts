@@ -19,6 +19,7 @@ test('noindex, not in the sitemap, and not linked from any page', async ({ page,
 test('keyboard: type, toggle and route with Enter; result is announced', async ({ page }) => {
   await page.goto(URL);
   const input = page.getByLabel('Enquiry message (Arabic or English)');
+  await expect(input).toBeEnabled();
   await input.focus();
   await page.keyboard.type('Can I book a viewing? Payment in cash.');
   await expect(page.locator('[data-lf-score]')).toHaveText('50');
