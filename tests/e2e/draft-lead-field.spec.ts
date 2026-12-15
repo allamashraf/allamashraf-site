@@ -26,7 +26,7 @@ test('keyboard: type, toggle and route with Enter; result is announced', async (
   await expect(page.locator('[data-lf-score]')).toHaveText('75');
   await input.press('Enter');
   await expect(page.locator('[data-lf-result]')).toHaveText('Illustrative assignment Rep A · Hot · suggested follow-up in 1 day');
-  await expect(page.locator('[data-lf-live]')).toContainText('Score 75 of 100, Hot. Routed to Rep A');
+  await expect(page.locator('[data-lf-live]')).toContainText('Score 75 of 100, Hot. Illustrative assignment Rep A');
   await expect(page.locator('[data-lf-stage]')).toHaveAttribute('data-hit', 'Hot');
   // Round-robin moves on.
   await page.getByRole('button', { name: /Run the simulation/ }).click();
@@ -42,7 +42,7 @@ test('privacy: nothing typed is sent, stored or put in the URL', async ({ page }
   await page.waitForTimeout(1500); // let the lazy canvas chunk load first
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
-  await page.getByLabel('Lead message, in Arabic or English').fill('عايز أعمل معاينة النهارده');
+  await page.getByLabel('Enquiry message (Arabic or English)').fill('عايز أعمل معاينة النهارده');
   await page.getByLabel('Phone marked valid (assumed)').check();
   await page.getByRole('button', { name: /Run the simulation/ }).click();
   await page.waitForTimeout(500);
@@ -75,7 +75,7 @@ test.describe('mobile', () => {
     await page.goto(URL);
     await page.waitForTimeout(1500);
     await page.getByRole('button', { name: 'Too short' }).click();
-    await page.getByRole('button', { name: /Route this lead/ }).click();
+    await page.getByRole('button', { name: /Run the simulation/ }).click();
     await expect(page.locator('[data-lf-result]')).toContainText('Cold');
     expect(chunks).toEqual([]);
     await expect(page.locator('[data-lf-stage]')).not.toHaveClass(/is-live/);
@@ -93,7 +93,7 @@ test.describe('reduced motion', () => {
     await page.goto(URL);
     await page.waitForTimeout(1500);
     await page.getByRole('button', { name: 'Arabic' }).click();
-    await page.getByRole('button', { name: /Route this lead/ }).click();
+    await page.getByRole('button', { name: /Run the simulation/ }).click();
     await expect(page.locator('[data-lf-stage]')).toHaveAttribute('data-hit', 'Hot');
     expect(chunks).toEqual([]);
   });
