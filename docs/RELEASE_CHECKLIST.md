@@ -5,7 +5,7 @@ The approved upgraded mobile design remains the governing mobile implementation.
 
 ## Completed launch
 
-- Eight production HTML pages, including custom 404 and the Systems Playground; project statuses and limitations retained.
+- Seven production HTML pages in the 1 November launch baseline, including custom 404; this proposed release adds the Systems Playground as page eight.
 - Clean public repository, protected main, required verify check, current base branch and resolved conversations. Force-push, deletion and administrator bypass blocked.
 - Manual workflow_dispatch deployment only; no automatic production deployment on push.
 - Name.com remains registrar and DNS provider: four A, four AAAA, www CNAME, retained ownership TXT and six mail MX plus SPF (17 records). Nameservers unchanged; no wildcard.
